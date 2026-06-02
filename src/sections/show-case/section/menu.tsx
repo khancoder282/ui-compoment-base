@@ -1,15 +1,15 @@
 import * as React from 'react';
 
+import Fab from '@mui/material/Fab';
 import Menu from '@mui/material/Menu';
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import CardHeader from '@mui/material/CardHeader';
-import IconButton from '@mui/material/IconButton';
 import CardContent from '@mui/material/CardContent';
 
-import { Center } from 'src/components/utils';
 import { Iconify } from 'src/components/iconify';
+import { Border, Center } from 'src/components/utils';
 
 export function MenuSection() {
   const id = React.useId();
@@ -28,40 +28,37 @@ export function MenuSection() {
     <Card>
       <CardHeader title="Basic menu" />
       <CardContent>
-        <Center gap={2}>
-          <Button
-            id={buttonId}
-            aria-controls={open ? menuId : undefined}
-            aria-haspopup="true"
-            aria-expanded={open}
-            onClick={handleClick}
-          >
-            Dashboard
-          </Button>
-          <IconButton
-            aria-controls={open ? menuId : undefined}
-            aria-haspopup="true"
-            aria-expanded={open}
-            onClick={handleClick}
-          >
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
-          <Menu
-            id={menuId}
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-            slotProps={{
-              list: {
-                'aria-labelledby': buttonId,
-              },
-            }}
-          >
-            <MenuItem onClick={handleClose}>Profile</MenuItem>
-            <MenuItem onClick={handleClose}>My account</MenuItem>
-            <MenuItem onClick={handleClose}>Logout</MenuItem>
-          </Menu>
-        </Center>
+        <Border>
+          <Center gap={2}>
+            <Button
+              id={buttonId}
+              aria-controls={open ? menuId : undefined}
+              aria-haspopup="true"
+              aria-expanded={open}
+              onClick={handleClick}
+            >
+              Dashboard
+            </Button>
+            <Fab size="small" color="primary" variantColor="soft" onClick={handleClick}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </Fab>
+            <Menu
+              id={menuId}
+              anchorEl={anchorEl}
+              open={open}
+              onClose={handleClose}
+              slotProps={{
+                list: {
+                  'aria-labelledby': buttonId,
+                },
+              }}
+            >
+              <MenuItem onClick={handleClose}>Profile</MenuItem>
+              <MenuItem onClick={handleClose}>My account</MenuItem>
+              <MenuItem onClick={handleClose}>Logout</MenuItem>
+            </Menu>
+          </Center>
+        </Border>
       </CardContent>
     </Card>
   );
